@@ -156,7 +156,8 @@ def main():
         snake.move(apple.position)
         head = snake.get_head_position()
 
-        if head in snake.positions[1:] or snake.length == GRID_WIDTH * GRID_HEIGHT:
+        if (head in snake.positions[1:]
+                or snake.length == GRID_WIDTH * GRID_HEIGHT):
             snake.reset()
             apple.randomize_position(snake.positions)
             screen.fill(BOARD_BACKGROUND_COLOR)
